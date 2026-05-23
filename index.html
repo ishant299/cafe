@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Brew | Premium Craft Café & Roastery</title>
+  <meta name="description" content="Indulge in fresh brewed happiness at Aura Brew. Experience premium single-origin coffee, artisanal desserts, and a warm cozy atmosphere.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-espresso">
+  
+  <!-- SVG Filter for organic glassmorphism paper texture (optional premium touch) -->
+  <svg style="display:none;">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.03 0"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </svg>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" width="30" height="30">
+          <path fill="currentColor" d="M2,21H20V19H2V21M20,8H18V5H20M20,3H4v10A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5A2,2 0 0,0 20,3M16,5V13A2,2 0 0,1 14,15H8A2,2 0 0,1 6,13V5H16Z"/>
+        </svg>
+        <span>AURA BREW</span>
+      </a>
+      
+      <button class="mobile-toggle" aria-label="Toggle Menu" id="mobile-toggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#special">Special Brews</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#book">Book Table</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" title="Switch Theme">
+          <!-- Moon Icon (Default dark Espresso Roast) -->
+          <svg class="icon-dark" viewBox="0 0 24 24" width="20" height="20">
+            <path fill="currentColor" d="M12,18C11.11,18 10.26,17.8 9.5,17.45C11.56,16.5 13,14.42 13,12C13,9.58 11.56,7.5 9.5,6.55C10.26,6.2 11.11,6 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z"/>
+          </svg>
+          <!-- Sun Icon (Latte Cream Light Mode) -->
+          <svg class="icon-light" viewBox="0 0 24 24" width="20" height="20" style="display:none;">
+            <path fill="currentColor" d="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,3.5A8.5,8.5 0 1,0 20.5,12A8.5,8.5 0 0,0 12,3.5M12,21A9,9 0 1,1 21,12A9,9 0 0,1 12,21M12,9A3,3 0 1,0 15,12A3,3 0 0,0 12,9Z"/>
+          </svg>
+        </button>
+        <a href="#book" class="btn btn-nav">Book Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg-container">
+      <div class="hero-bg-overlay"></div>
+      <img src="assets/images/hero_bg.png" alt="Aura Brew Cafe Ambiance" class="hero-bg-img">
+    </div>
+    
+    <div class="hero-content text-center">
+      <span class="hero-badge animate-fade-in">Est. 2024 &bull; Artisanal Roastery</span>
+      <h1 class="hero-title animate-slide-up">
+        <span class="tagline-prefix">Taste the Craft, Feel the Warmth</span><br>
+        <span class="tagline-typed" id="typed-tagline">Fresh Brewed Happiness</span>
+      </h1>
+      <p class="hero-subtitle animate-fade-in-delayed">
+        A premium, cozy sanctuary where slow-roasted single-origin beans meet master brewing techniques. Indulge your senses in every sip.
+      </p>
+      <div class="hero-buttons animate-fade-in-delayed">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#book" class="btn btn-secondary">Reserve a Table</a>
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <a href="#about" class="scroll-indicator" aria-label="Scroll to About Section">
+      <span class="scroll-mouse">
+        <span class="scroll-wheel"></span>
+      </span>
+      <span class="scroll-arrow"></span>
+    </a>
+  </section>
+
+  <!-- About Us Section -->
+  <section class="about section-padding" id="about">
+    <div class="container">
+      <div class="grid grid-2 align-center gap-4">
+        <div class="about-images scroll-reveal">
+          <div class="image-wrapper main-img-wrapper">
+            <img src="assets/images/about_barista.png" alt="Barista preparing coffee" class="about-img main-img">
+          </div>
+          <div class="about-badge glass">
+            <span class="badge-num">100%</span>
+            <span class="badge-lbl">Organic Arabica</span>
+          </div>
+        </div>
+        
+        <div class="about-info scroll-reveal delay-2">
+          <span class="section-subtitle">Our Heritage</span>
+          <h2 class="section-title">A Sanctuary for Coffee Connoisseurs</h2>
+          <p class="section-desc">
+            At Aura Brew, we believe that coffee is more than just a morning ritual; it is a meticulous craft, an art form, and a shared experience. Nestled in a warm, cozy corner, we provide a premium sanctuary away from the hustle of the city.
+          </p>
+          <p class="section-desc">
+            Our master baristas source only the finest micro-lot single-origin beans, micro-roasting them weekly to lock in the rich, earthy flavors, caramelized sugars, and chocolate notes. Combined with our glassmorphic, candle-lit wooden interior, we offer an immersive sensory journey.
+          </p>
+          
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                  <path fill="currentColor" d="M2,21H20V19H2V21M20,8H18V5H20M20,3H4v10A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5A2,2 0 0,0 20,3"/>
+                </svg>
+              </div>
+              <div class="feature-text">
+                <h3>Artisanal Roasts</h3>
+                <p>Small-batch roasted weekly for absolute flavor integrity.</p>
+              </div>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                  <path fill="currentColor" d="M12,3C17.5,3 22,6.58 22,11C22,15.42 17.5,19 12,19C10.24,19 8.6,18.63 7.17,17.96L2,21L3.38,15.82C2.5,14.44 2,12.8 2,11C2,6.58 6.5,3 12,3M12,17C15.86,17 19,14.31 19,11C19,7.69 15.86,5 12,5C8.14,5 5,7.69 5,11C5,12.39 5.56,13.68 6.56,14.68L5.8,17.5L8.76,16.5C9.77,16.83 10.86,17 12,17Z"/>
+                </svg>
+              </div>
+              <div class="feature-text">
+                <h3>Cozy Atmosphere</h3>
+                <p>Designed with warm wood, ambient fire glow, and soft acoustic melodies.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Brews (Signature Items) -->
+  <section class="special section-padding bg-alt" id="special">
+    <div class="container">
+      <div class="text-center scroll-reveal">
+        <span class="section-subtitle">Exquisite Creations</span>
+        <h2 class="section-title">The Roaster's Signature</h2>
+        <p class="section-desc-center">
+          Hand-crafted beverages that push the boundaries of texture, aroma, and flavor. Try our exclusive seasonal selections.
+        </p>
+      </div>
+      
+      <div class="grid grid-3 gap-3 margin-top-4">
+        <!-- Special Card 1 -->
+        <div class="special-card scroll-reveal">
+          <div class="card-img-container">
+            <img src="assets/images/espresso.png" alt="Golden Crema Espresso" class="special-card-img">
+            <span class="card-price">$4.50</span>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Signature Espresso</span>
+            <h3>Velvet Gold Espresso</h3>
+            <p>Our custom house blend espresso shot, boasting heavy notes of dark chocolate, hazelnut, and a sweet caramel finish with perfect golden crema.</p>
+            <div class="card-footer">
+              <span class="rating">&starf;&starf;&starf;&starf;&starf; 4.9</span>
+              <a href="#book" class="card-btn">Try Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special Card 2 -->
+        <div class="special-card scroll-reveal delay-2">
+          <div class="card-img-container">
+            <img src="assets/images/latte.png" alt="Aura Signature Latte" class="special-card-img">
+            <span class="card-price">$5.75</span>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Hot Brew</span>
+            <h3>Smoked Honey Latte</h3>
+            <p>Espresso combined with steamed local organic dairy, infused with raw local smoked wildflower honey, and topped with a dash of freshly grated cinnamon.</p>
+            <div class="card-footer">
+              <span class="rating">&starf;&starf;&starf;&starf;&starf; 4.8</span>
+              <a href="#book" class="card-btn">Try Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special Card 3 -->
+        <div class="special-card scroll-reveal delay-3">
+          <div class="card-img-container">
+            <img src="assets/images/cold_brew.png" alt="Amber Cold Brew" class="special-card-img">
+            <span class="card-price">$6.20</span>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Slow Steed</span>
+            <h3>Amber Nitro Cold Brew</h3>
+            <p>Single-origin Ethiopian beans cold-steeped for 20 hours, charged with nitrogen for an ultra-smooth, creamy stout-like head, served over artisanal ice sphere.</p>
+            <div class="card-footer">
+              <span class="rating">&starf;&starf;&starf;&starf;&starf; 5.0</span>
+              <a href="#book" class="card-btn">Try Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section class="menu section-padding" id="menu">
+    <div class="container">
+      <div class="text-center scroll-reveal">
+        <span class="section-subtitle">Curated Offerings</span>
+        <h2 class="section-title">The Aura Brew Menu</h2>
+        <p class="section-desc-center">
+          Whether you crave a robust caffeine kick or a decadent flaky pastry, our menu is carefully curated with premium organic ingredients.
+        </p>
+      </div>
+
+      <!-- Menu Tabs -->
+      <div class="menu-tabs scroll-reveal">
+        <button class="tab-btn active" data-filter="all">All Items</button>
+        <button class="tab-btn" data-filter="coffee">Espresso Bar</button>
+        <button class="tab-btn" data-filter="brews">Specialty Brews</button>
+        <button class="tab-btn" data-filter="desserts">Desserts & Pastries</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid scroll-reveal">
+        <!-- Item 1: Espresso Bar -->
+        <div class="menu-card" data-category="coffee">
+          <div class="menu-img-wrap">
+            <img src="assets/images/espresso.png" alt="Cortado Coffee" class="menu-img">
+            <span class="menu-category-badge">Espresso Bar</span>
+          </div>
+          <div class="menu-card-details">
+            <div class="menu-header">
+              <h3>Artisanal Cortado</h3>
+              <span class="menu-price">$4.20</span>
+            </div>
+            <p class="menu-desc">Equal parts rich double shot espresso and warm, textured micro-foam milk.</p>
+            <div class="menu-hover-info">
+              <span>Ingredients: Espresso, Steamed Milk &bull; Allergen: Dairy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2: Espresso Bar -->
+        <div class="menu-card" data-category="coffee">
+          <div class="menu-img-wrap">
+            <img src="assets/images/latte.png" alt="Cappuccino" class="menu-img">
+            <span class="menu-category-badge">Espresso Bar</span>
+          </div>
+          <div class="menu-card-details">
+            <div class="menu-header">
+              <h3>Vanilla Sea-Salt Latte</h3>
+              <span class="menu-price">$5.50</span>
+            </div>
+            <p class="menu-desc">Double shot espresso, house vanilla bean syrup, steamed milk, coarse sea-salt flakes.</p>
+            <div class="menu-hover-info">
+              <span>Ingredients: Espresso, Vanilla syrup, Milk, Sea Salt &bull; Allergen: Dairy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3: Specialty Brews -->
+        <div class="menu-card" data-category="brews">
+          <div class="menu-img-wrap">
+            <img src="assets/images/cold_brew.png" alt="Cold Brew" class="menu-img">
+            <span class="menu-category-badge">Specialty Brews</span>
+          </div>
+          <div class="menu-card-details">
+            <div class="menu-header">
+              <h3>Maple Cascara Cold Brew</h3>
+              <span class="menu-price">$6.00</span>
+            </div>
+            <p class="menu-desc">Slow-dripped cold brew blended with organic maple syrup and dried coffee cherry (Cascara).</p>
+            <div class="menu-hover-info">
+              <span>Ingredients: Cascara brew, Organic Maple syrup &bull; Allergen: None</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: Desserts & Pastries -->
+        <div class="menu-card" data-category="desserts">
+          <div class="menu-img-wrap">
+            <img src="assets/images/croissant.png" alt="Golden Croissant" class="menu-img">
+            <span class="menu-category-badge">Dessert</span>
+          </div>
+          <div class="menu-card-details">
+            <div class="menu-header">
+              <h3>Flaky French Croissant</h3>
+              <span class="menu-price">$4.80</span>
+            </div>
+            <p class="menu-desc">Traditional multi-layered puff pastry baked to golden perfection with rich French butter.</p>
+            <div class="menu-hover-info">
+              <span>Ingredients: Flour, French Butter, Yeast &bull; Allergen: Gluten, Dairy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5: Desserts & Pastries -->
+        <div class="menu-card" data-category="desserts">
+          <div class="menu-img-wrap">
+            <img src="assets/images/cheesecake.png" alt="Salted Caramel Cheesecake" class="menu-img">
+            <span class="menu-category-badge">Dessert</span>
+          </div>
+          <div class="menu-card-details">
+            <div class="menu-header">
+              <h3>Burnt Caramel Cheesecake</h3>
+              <span class="menu-price">$7.50</span>
+            </div>
+            <p class="menu-desc">Rich Basque-style burnt cheesecake with a thick salted caramel drizzle on top.</p>
+            <div class="menu-hover-info">
+              <span>Ingredients: Cream cheese, Caramel, Organic Eggs &bull; Allergen: Dairy, Eggs, Gluten</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6: Specialty Brews -->
+        <div class="menu-card" data-category="brews">
+          <div class="menu-img-wrap">
+            <img src="assets/images/latte.png" alt="Dirty Chai Latte" class="menu-img">
+            <span class="menu-category-badge">Specialty Brews</span>
+          </div>
+          <div class="menu-card-details">
+            <div class="menu-header">
+              <h3>Cozy Charcoal Latte</h3>
+              <span class="menu-price">$5.90</span>
+            </div>
+            <p class="menu-desc">Activated charcoal, black tea spices, organic honey, and steamed almond milk.</p>
+            <div class="menu-hover-info">
+              <span>Ingredients: Activated charcoal, Chai spices, Honey, Almond Milk &bull; Allergen: Nuts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section ("Book a Table") -->
+  <section class="reservation section-padding bg-alt" id="book">
+    <div class="container">
+      <div class="grid grid-2 gap-4 align-center">
+        <div class="reservation-info scroll-reveal">
+          <span class="section-subtitle">Secure Your Spot</span>
+          <h2 class="section-title">Reserve a Cozy Sanctuary</h2>
+          <p class="section-desc">
+            To maintain our quiet, peaceful, and warm atmosphere, we limit seating capacity. Book in advance to guarantee a table for reading, remote work, or intimate conversations with loved ones.
+          </p>
+          <div class="reserve-hours">
+            <h3>Operating Hours</h3>
+            <ul class="hours-list">
+              <li><span>Monday - Friday</span> <span>07:00 AM - 09:00 PM</span></li>
+              <li><span>Saturday - Sunday</span> <span>08:00 AM - 10:00 PM</span></li>
+            </ul>
+          </div>
+          <div class="reserve-perks">
+            <div class="perk">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20.5,12A8,8 0 0,1 12,20.5A8,8 0 0,1 3.5,12A8,8 0 0,1 12,4M11,6V12.4L16.2,15.5L17,14.2L12.5,11.5V6H11Z"/></svg>
+              <span>Complimentary 2-hour high speed Wi-Fi</span>
+            </div>
+            <div class="perk">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20.5,12A8,8 0 0,1 12,20.5A8,8 0 0,1 3.5,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z"/></svg>
+              <span>Acoustic power outlets at every booth</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reservation-card glass scroll-reveal delay-2">
+          <h3>Table Reservation</h3>
+          <form id="reservation-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required placeholder="Ishant Singh">
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="izag@example.com">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Select Date</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="form-group">
+                <label for="time">Select Time</label>
+                <select id="time" name="time" required>
+                  <option value="" disabled selected>Choose a time Slot</option>
+                  <option value="08:00 AM">08:00 AM - 10:00 AM</option>
+                  <option value="10:00 AM">10:00 AM - 12:00 PM</option>
+                  <option value="12:00 PM">12:00 PM - 02:00 PM</option>
+                  <option value="02:00 PM">02:00 PM - 04:00 PM</option>
+                  <option value="04:00 PM">04:00 PM - 06:00 PM</option>
+                  <option value="06:00 PM">06:00 PM - 08:00 PM</option>
+                  <option value="08:00 PM">08:00 PM - 10:00 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guests">Number of Guests</label>
+                <select id="guests" name="guests" required>
+                  <option value="1">1 Person</option>
+                  <option value="2" selected>2 People</option>
+                  <option value="4">4 People</option>
+                  <option value="6">6 People</option>
+                  <option value="8">8+ People (Group Booth)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="zone">Seating Preference</label>
+                <select id="zone" name="zone" required>
+                  <option value="Cozy Fireplace Lounge">Cozy Fireplace Lounge</option>
+                  <option value="Window view side">Window Side View</option>
+                  <option value="Bar front desk">Quiet study bar</option>
+                  <option value="Outdoor warm patio">Outdoor heated patio</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Seat Visualizer Preview (Micro-Interaction) -->
+            <div class="seat-visualizer">
+              <span class="visual-label">Preferred Seating Layout</span>
+              <div class="seating-layout">
+                <div class="seat-node active" data-zone="Cozy Fireplace Lounge">Lounge</div>
+                <div class="seat-node" data-zone="Window view side">Window</div>
+                <div class="seat-node" data-zone="Bar front desk">Study Bar</div>
+                <div class="seat-node" data-zone="Outdoor warm patio">Patio</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block margin-top-2">Confirm Reservation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ambiance Gallery Section -->
+  <section class="gallery section-padding" id="gallery">
+    <div class="container">
+      <div class="text-center scroll-reveal">
+        <span class="section-subtitle">Visual Solitude</span>
+        <h2 class="section-title">The Aura Ambiance</h2>
+        <p class="section-desc-center">
+          Take a sensory glance at our warm wood panels, handcrafted roast procedures, and quiet cozy corners.
+        </p>
+      </div>
+
+      <div class="gallery-grid scroll-reveal margin-top-4">
+        <div class="gallery-item size-h2">
+          <img src="assets/images/hero_bg.png" alt="Aesthetic warm cafe design" class="gallery-img">
+          <div class="gallery-overlay">
+            <span>Cozy Library Seating</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/espresso.png" alt="Fresh espresso shot" class="gallery-img">
+          <div class="gallery-overlay">
+            <span>Espresso Crafting</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/about_barista.png" alt="Barista latte design work" class="gallery-img">
+          <div class="gallery-overlay">
+            <span>Master Barista Pour</span>
+          </div>
+        </div>
+        <div class="gallery-item size-w2">
+          <img src="assets/images/latte.png" alt="Coffee cup with latte heart design" class="gallery-img">
+          <div class="gallery-overlay">
+            <span>Freshly Poured Cappuccino</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/croissant.png" alt="Aesthetic butter croissant dessert" class="gallery-img">
+          <div class="gallery-overlay">
+            <span>Freshly Baked Croissants</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/cheesecake.png" alt="Basque Burnt Cheesecake" class="gallery-img">
+          <div class="gallery-overlay">
+            <span>Signature Basque Cheesecake</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section class="reviews section-padding bg-alt" id="reviews">
+    <div class="container">
+      <div class="text-center scroll-reveal">
+        <span class="section-subtitle">Guest Testimonials</span>
+        <h2 class="section-title">Fresh Brewed Reviews</h2>
+        <p class="section-desc-center">
+          Hear from our community of coffee lovers, remote writers, and late-night readers who call Aura Brew their second home.
+        </p>
+      </div>
+
+      <!-- Testimonial Slider -->
+      <div class="testimonial-slider-container scroll-reveal margin-top-4">
+        <div class="testimonial-slider" id="testimonial-slider">
+          
+          <!-- Slide 1 -->
+          <div class="testimonial-card active">
+            <div class="rating-stars">&starf;&starf;&starf;&starf;&starf;</div>
+            <p class="testimonial-text">
+              "Aura Brew is literally my favorite place in the city. The warm chocolate color palette, the smell of fresh micro-lot roasts, and the extremely cozy fireplace seating are unparalleled. I spent three hours here writing, and the latte was incredibly smooth."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar-mock">EA</div>
+              <div class="author-info">
+                <h4>Eleanor Vance</h4>
+                <span>Creative Novelist</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testimonial-card">
+            <div class="rating-stars">&starf;&starf;&starf;&starf;&starf;</div>
+            <p class="testimonial-text">
+              "The Amber Nitro Cold Brew is spectacular. I have tried specialty coffee shops in Seattle and London, and the taste profile of their single-origin roast easily matches the best. Responsive service and lovely ambient jazz music!"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar-mock">MW</div>
+              <div class="author-info">
+                <h4>Marcus Wright</h4>
+                <span>Coffee Critic</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="testimonial-card">
+            <div class="rating-stars">&starf;&starf;&starf;&starf;&starf;</div>
+            <p class="testimonial-text">
+              "If you want to read a book in visual peace, reserve the window view side booth. The glassmorphic partition blocks out the city buzz, and the seating cushions are super soft. The burnt caramel Basque cheesecake is to die for."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar-mock">SL</div>
+              <div class="author-info">
+                <h4>Sophia Lindqvist</h4>
+                <span>Architect & Guest</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="slider-controls">
+          <button class="slider-arrow prev" id="slider-prev" aria-label="Previous Testimonial">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"/></svg>
+          </button>
+          <div class="slider-dots" id="slider-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+          </div>
+          <button class="slider-arrow next" id="slider-next" aria-label="Next Testimonial">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Location Section -->
+  <section class="contact section-padding" id="contact">
+    <div class="container">
+      <div class="grid grid-2 gap-4">
+        
+        <div class="contact-details scroll-reveal">
+          <span class="section-subtitle">Reach Out</span>
+          <h2 class="section-title">Where to Find the Warmth</h2>
+          <p class="section-desc">
+            We are located in the heart of the historic arts district, surrounded by leafy lanes and bookshops. Walk in, or drop us a line below.
+          </p>
+
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/></svg>
+              </div>
+              <div class="contact-info-text">
+                <h3>Our Sanctuary Address</h3>
+                <p>328 Organic Brews Lane, Arts District, NY 10013</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>
+              </div>
+              <div class="contact-info-text">
+                <h3>Call the Roastery</h3>
+                <p>+1 (212) 555-8739</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+              </div>
+              <div class="contact-info-text">
+                <h3>Barista Mailbox</h3>
+                <p>hello@aurabrewcafe.com</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links-container">
+            <h3>Follow the Aroma</h3>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4A3.6,3.6 0 0,0 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6A3.6,3.6 0 0,0 16.4,4H7.6M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M17.25,5.5A1.25,1.25 0 1,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5Z"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.2 10.44 21.95V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.95A9.996 9.996 0 0,0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Pinterest">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M9.04,21.5C9.75,20 11.25,14 11.25,14C11.25,14 10.82,13.12 10.82,11.85C10.82,9.86 11.97,8.38 13.4,8.38C14.7,8.38 15.33,9.35 15.33,10.5C15.33,11.8 14.5,13.74 14.07,15.5C13.7,17 14.82,18.25 16.3,18.25C19,18.25 21,15.27 21,11.25C21,7.76 18.5,5.3 14.93,5.3C10.8,5.3 8.35,8.4 8.35,11.58C8.35,12.83 8.83,14.17 9.43,14.9C9.54,15 9.56,15.11 9.53,15.24C9.43,15.65 9.22,16.5 9.15,16.82C9.07,17.15 8.87,17.23 8.53,17.07C6.3,16.03 4.88,12.8 4.88,11.53C4.88,7 8.16,2.5 15.42,2.5C21.25,2.5 25.5,6.66 25.5,12.19C25.5,17.98 21.86,22.5 16.84,22.5C15.15,22.5 13.57,21.62 13,20.55C13,20.55 12.08,24 11.86,24.85C11.47,26.32 10.5,28.11 9.9,29.1L9.04,21.5Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map-card glass scroll-reveal delay-2">
+          <!-- Premium visual graphic of location map instead of messy iframe -->
+          <div class="map-aesthetic-graphic">
+            <div class="map-overlay-details">
+              <h4>AURA BREW NYC</h4>
+              <p>Corner of Organic Brews & 5th Ave</p>
+              <a href="https://maps.google.com" target="_blank" class="btn btn-secondary btn-small">Get Directions</a>
+            </div>
+            <!-- Custom Styled Grid lines representing roads -->
+            <div class="map-lines">
+              <div class="road road-h h-1"></div>
+              <div class="road road-h h-2"></div>
+              <div class="road road-h h-3"></div>
+              <div class="road road-v v-1"></div>
+              <div class="road road-v v-2"></div>
+              <div class="road road-v v-3"></div>
+              <div class="map-park"><span>Central Green Park</span></div>
+              <div class="map-pin">
+                <span class="pin-ring"></span>
+                <span class="pin-dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Elegant Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid grid-4 gap-3">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <svg class="logo-icon" viewBox="0 0 24 24" width="24" height="24">
+              <path fill="currentColor" d="M2,21H20V19H2V21M20,8H18V5H20M20,3H4v10A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5A2,2 0 0,0 20,3M16,5V13A2,2 0 0,1 14,15H8A2,2 0 0,1 6,13V5H16Z"/>
+            </svg>
+            <span>Aura Brew</span>
+          </a>
+          <p>Indulge in fresh brewed happiness and the premium visual serenity of our craft cafe.</p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#special">Special Brews</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="#book">Book a Table</a></li>
+            <li><a href="#gallery">Ambiance Gallery</a></li>
+            <li><a href="#reviews">Customer Reviews</a></li>
+            <li><a href="#contact">Contact & Hours</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-hours">
+          <h3>Opening Hours</h3>
+          <p><strong>Mon - Fri:</strong> 7:00 AM - 9:00 PM</p>
+          <p><strong>Sat - Sun:</strong> 8:00 AM - 10:00 PM</p>
+          <p><strong>Roasting days:</strong> Wednesdays (Join for free samples!)</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Brew Café & Roastery. All rights reserved. Created with visual love.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Confirmation Custom Modal (Success Popup) -->
+  <div class="modal" id="confirmation-modal">
+    <div class="modal-content glass">
+      <button class="modal-close" id="modal-close" aria-label="Close Modal">&times;</button>
+      <div class="modal-header-icon">
+        <svg viewBox="0 0 24 24" width="60" height="60">
+          <path fill="currentColor" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L6.5,12L7.91,10.59L11,13.67L16.09,8.58L17.5,10L11,16.5Z"/>
+        </svg>
+      </div>
+      <h2>Reservation Confirmed!</h2>
+      <p class="modal-sub">We have locked in your cozy spot. A confirmation slip has been sent to your email.</p>
+      
+      <div class="modal-details">
+        <div class="detail-row">
+          <span>Guest Name:</span>
+          <strong id="modal-res-name">-</strong>
+        </div>
+        <div class="detail-row">
+          <span>Date & Time:</span>
+          <strong id="modal-res-datetime">-</strong>
+        </div>
+        <div class="detail-row">
+          <span>Guests:</span>
+          <strong id="modal-res-guests">-</strong>
+        </div>
+        <div class="detail-row">
+          <span>Seating Area:</span>
+          <strong id="modal-res-zone">-</strong>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary" id="modal-btn-ok">Enjoy the Aroma</button>
+    </div>
+  </div>
+
+  <!-- JavaScript logic -->
+  <script src="app.js"></script>
+</body>
+</html>
